@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+torch
+pennylane; extra == "quantum"
+pyoqs; extra == "pqc"
+numpy
+requests

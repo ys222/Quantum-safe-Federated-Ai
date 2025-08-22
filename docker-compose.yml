@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  server:
+    build: .
+    ports:
+      - '8000:8000'
+    volumes:
+      - .:/app
+  client1:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: bash -c "pip install -r requirements.txt && python client_fastapi.py --id 1 --rounds 3"
+  client2:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: bash -c "pip install -r requirements.txt && python client_fastapi.py --id 2 --rounds 3"
